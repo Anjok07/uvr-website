@@ -70,6 +70,10 @@
     if (heroLogo && heroLogo.getAttribute('src') !== t.logo) {
       heroLogo.setAttribute('src', t.logo);
     }
+    const iconSrc = './media/icon_' + themeName + '.png';
+    document.querySelectorAll('.brand-app-icon').forEach((img) => {
+      if (img.getAttribute('src') !== iconSrc) img.setAttribute('src', iconSrc);
+    });
     if (metaThemeColor) {
       metaThemeColor.setAttribute('content', t.metaColor);
     }
