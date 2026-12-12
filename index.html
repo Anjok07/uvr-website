@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Ultimate Vocal Remover Application</title>
+  <meta name="description" content="Ultimate Vocal Remover 6 (UVR6). Next-generation AI vocal removal, stem separation, ensemble blending, a command line version, and fourteen built-in audio tools." />
+  <meta name="theme-color" content="#0e0e0f" />
+  <link rel="icon" type="image/x-icon" href="./UVR_1.ico" />
+  <link rel="shortcut icon" href="./UVR_1.ico" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+
+  <!-- Typography matching UVR6's clean geometric studio aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./themes.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top">
+
+  <!-- Sticky UVR6 Studio Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand-link" aria-label="Ultimate Vocal Remover Home">
+        <img src="./UVR_1.ico" alt="" class="brand-app-icon" width="36" height="36" />
+        <span class="brand-wordmark">
+          <span class="brand-uvr">UVR</span><span class="brand-six">6</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="#tour">Tour</a>
+        <a href="#cli">CLI</a>
+        <a href="#whats-new">What's New</a>
+        <a href="#audio-tools">Audio Tools</a>
+        <a href="#uvr5">UVR5</a>
+        <a href="#support">Support</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Authentic UVR6 Top-Right Dark/Light Toggle Pill -->
+        <button
+          type="button"
+          class="theme-pill-toggle"
+          id="themeToggleBtn"
+          role="switch"
+          aria-checked="true"
+          aria-label="Switch between a theme and its light or dark match"
+          title="Switch to the matching light or dark theme"
+        >
+          <span class="toggle-track">
+            <span class="toggle-thumb">
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+            </span>
+          </span>
+        </button>
+
+        <a
+          href="https://github.com/Anjok07/ultimatevocalremovergui/releases/tag/v6.0.1"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-uvr btn-sm header-download"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Download UVR6</span>
+        </a>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <a href="#tour">Quick Tour</a>
+      <a href="#cli">Command Line</a>
+      <a href="#whats-new">What's New</a>
+      <a href="#audio-tools">Audio Tools</a>
+      <a href="#uvr5">UVR5</a>
+      <a href="#support">Support &amp; Contact</a>
+      <a
+        href="https://github.com/Anjok07/ultimatevocalremovergui/releases/tag/v6.0.1"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-uvr mobile-nav-cta"
+      >Download UVR6</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         HERO STAGE: UVR6 Splash & App Banner Aesthetic
+         ========================================================= -->
+    <section class="hero-stage">
+      <canvas class="wave-canvas" id="heroWaveCanvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="release-badge reveal">
+          <span class="status-pulse" aria-hidden="true"></span>
+          <span>v6.0.1 &middot; NOW AVAILABLE FOR WINDOWS</span>
+        </div>
+
+        <!-- Real Local UVR6 Logo -->
+        <div class="hero-logo-wrap reveal">
+          <img
+            src="./logo.webp"
+            alt="UVR6, Ultimate Vocal Remover"
+            class="hero-logo"
+            id="heroLogo"
+            width="520"
+            height="168"
+          />
+        </div>
+
+        <h1 class="hero-title reveal">Ultimate Vocal Remover 6</h1>
+        <p class="hero-subtitle reveal">
+          UVR6 is here for Windows. Mac follows shortly after, then Linux.
+        </p>
+
+        <!-- Primary UVR6 "Start Processing" Style CTA Bar -->
+        <div class="hero-cta-row reveal">
+          <a
+            href="https://github.com/Anjok07/ultimatevocalremovergui/releases/tag/v6.0.1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-uvr btn-lg btn-hero-primary"
+          >
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Download UVR6</span>
+            <span class="btn-meta">Windows &middot; GitHub</span>
+          </a>
+
+          <a href="#tour" class="btn btn-ghost btn-lg">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <span>Watch Quick Tour</span>
+          </a>
+        </div>
+
+        <!-- Platform Readiness Strip -->
+        <div class="platform-strip reveal" aria-label="Platform availability">
+          <div class="platform-pill is-ready">
+            <span class="platform-dot"></span>
+            <span class="platform-name">Windows</span>
+            <span class="platform-state">Available</span>
+          </div>
+          <div class="platform-pill">
+            <span class="platform-dot"></span>
+            <span class="platform-name">macOS</span>
+            <span class="platform-state">Following shortly</span>
+          </div>
+          <div class="platform-pill">
+            <span class="platform-dot"></span>
+            <span class="platform-name">Linux</span>
+            <span class="platform-state">Next up</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signature UVR6 Progress-Bar Hairline Accent -->
+      <div class="hero-progress-accent" aria-hidden="true">
+        <div class="hero-progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         QUICK TOUR: Framed Inside Authentic UVR6 Desktop Chrome
+         ========================================================= -->
+    <section class="section" id="tour">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">A Quick Tour of UVR6</h2>
+          <p class="section-lead">Here's a quick tour of the new app.</p>
+        </div>
+
+        <div class="app-window reveal">
+          <!-- Authentic UVR6 Window Titlebar -->
+          <div class="app-window-bar">
+            <div class="app-window-title">
+              <img src="./icon.png" alt="" class="app-glyph" width="16" height="16" />
+              <span>Ultimate Vocal Remover</span>
+            </div>
+            <div class="app-window-controls" aria-hidden="true">
+              <span class="win-ctrl win-min"></span>
+              <span class="win-ctrl win-max"></span>
+              <span class="win-ctrl win-close"></span>
+            </div>
+          </div>
+
+          <!-- Official 1080p Tour Video -->
+          <div class="video-viewport">
+            <video
+              class="tour-video"
+              autoplay
+              loop
+              muted
+              playsinline
+              controls
+              preload="metadata"
+              poster="./media/tour_poster.jpg"
+            >
+              <!-- First the copy the live site already uses. If that one is ever gone, the browser takes the copy in the media folder. -->
+              <source
+                src="https://img1.wsimg.com/blobby/go/27b42b0b-4e5c-4246-8229-db96bd3bf24e/video/uvr6_tour5_1080p_site.mp4"
+                type="video/mp4"
+              />
+              <source
+                src="./media/uvr6_tour5_1080p_site.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support embedded video playback.
+            </video>
+          </div>
+
+          <!-- Authentic UVR6 Console Footer Bar -->
+          <div class="app-window-footer">
+            <span class="console-stamp">Ultimate Vocal Remover v6.0.1</span>
+            <span class="console-meta">Separation &middot; Ensemble &middot; Audio Tools &middot; Download Center</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         UVR6 COMMAND LINE: Verbatim Copy + Console Preview
+         ========================================================= -->
+    <section class="section section-alt" id="cli">
+      <div class="container">
+        <div class="cli-grid">
+          <div class="cli-copy reveal">
+            <h2 class="section-title">UVR6 Command Line</h2>
+            <p class="body-text">
+              One thing the video doesn't show: UVR6 also comes with a command line version! If you like to batch process a lot of songs, run separations from a script, or just prefer working in a terminal, you can use UVR6 without ever opening the app. It uses the same models and settings as the GUI, so your results will be the same either way. This is something people have been asking for for a long time, and I'm really glad I was finally able to make it happen. The <a href="https://github.com/Anjok07/ultimatevocalremovergui/blob/master/docs/COMMAND_LINE.md" target="_blank" rel="noopener noreferrer" class="inline-accent-link">command line guide on GitHub</a> has every command, with examples.
+            </p>
+          </div>
+
+          <!-- UVR6 Console-Styled Interactive Preview -->
+          <div class="console-panel reveal">
+            <div class="console-header">
+              <div class="console-segmented" role="tablist" aria-label="Command line examples">
+                <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-cli-tab="batch">Whole Folder</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cli-tab="script">Batch File</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cli-tab="ensemble">Ensemble</button>
+              </div>
+              <span class="console-tag">CLI</span>
+            </div>
+
+            <div class="console-body" id="cliConsoleBody" aria-live="polite">
+              <!-- Populated & animated by app.js -->
+            </div>
+
+            <div class="console-progress-wrap">
+              <div class="console-progress-meta">
+                <span class="micro-label-inline" id="cliStatusLabel">BATCH PROCESSING READY</span>
+                <span class="console-pct" id="cliPct">100%</span>
+              </div>
+              <div class="uvr-progress-track">
+                <div class="uvr-progress-bar" id="cliProgressBar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         WHAT'S NEW IN UVR6: 6-Card Studio Bento with Micro-UI
+         ========================================================= -->
+    <section class="section" id="whats-new">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">What's New in UVR6</h2>
+        </div>
+
+        <div class="features-grid">
+
+          <!-- Card 1: A New Interface -->
+          <article class="feature-card reveal">
+            <div class="feature-preview preview-interface" aria-hidden="true">
+              <div class="mock-seg-bar">
+                <span class="mock-seg is-active">Separation</span>
+                <span class="mock-seg">Ensemble</span>
+                <span class="mock-seg">Audio Tools</span>
+              </div>
+              <div class="mock-row">
+                <span class="mock-btn-outline">Select Input</span>
+                <span class="mock-input-line"></span>
+              </div>
+              <div class="mock-cols">
+                <div>
+                  <span class="mock-heading">CHOOSE MODEL</span>
+                  <span class="mock-combo">UVR-MDX-NET Inst HQ 5</span>
+                </div>
+                <div>
+                  <span class="mock-heading">OUTPUT STEMS</span>
+                  <span class="mock-combo">Instrumental + Vocals</span>
+                </div>
+              </div>
+              <div class="mock-btn-primary">Start Processing</div>
+            </div>
+            <div class="feature-body">
+              <h3>A New Interface</h3>
+              <p>Rebuilt from the ground up. It's cleaner, faster and easier to read, and the accessibility options are built in from the start.</p>
+            </div>
+          </article>
+
+          <!-- Card 2: A New Download Center -->
+          <article class="feature-card reveal">
+            <div class="feature-preview preview-download-center" aria-hidden="true">
+              <div class="mock-search-wrap">
+                <span class="mock-heading">SEARCH</span>
+                <span class="mock-search-bar">Name, network, author, license</span>
+              </div>
+              <div class="mock-table">
+                <div class="mock-tr mock-th">
+                  <span>Model</span><span>Network</span><span>Model Type</span><span>Status</span>
+                </div>
+                <div class="mock-tr">
+                  <span>7_HP2-UVR</span><span><i class="mock-net">VR</i></span><span>Instrumental</span><span><i class="mock-status">Available</i></span>
+                </div>
+                <div class="mock-tr">
+                  <span>3_HP-Vocal-UVR</span><span><i class="mock-net">VR</i></span><span>Vocals</span><span><i class="mock-status">Available</i></span>
+                </div>
+              </div>
+            </div>
+            <div class="feature-body">
+              <h3>A New Download Center</h3>
+              <p>Every model in one table. Sort it, search it, and see what each model is for before you download it.</p>
+            </div>
+          </article>
+
+          <!-- Card 3: New Architectures -->
+          <article class="feature-card reveal">
+            <div class="feature-preview preview-arch" aria-hidden="true">
+              <div class="arch-node-stage">
+                <img src="./icon.png" alt="" class="arch-hex-icon app-glyph" width="46" height="46" />
+                <div class="arch-rings">
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+              <div class="arch-tags">
+                <span>BS-Roformer</span>
+                <span>Mel-Band Roformer</span>
+                <span>SCNet</span>
+                <span>Bandit</span>
+                <span>Apollo</span>
+                <span>MDX-Net</span>
+                <span>VR</span>
+                <span>Demucs</span>
+              </div>
+            </div>
+            <div class="feature-body">
+              <h3>New Architectures</h3>
+              <p>UVR6 runs the newest model architectures, including many of the models the community has released since 2023.</p>
+            </div>
+          </article>
+
+          <!-- Card 4: Ensemble -->
+          <article class="feature-card reveal">
+            <div class="feature-preview preview-ensemble" aria-hidden="true">
+              <span class="mock-heading">AVAILABLE MODELS (2 SELECTED)</span>
+              <div class="mock-list">
+                <div class="mock-li"><span class="mock-check"></span><i class="mock-net">MDX-Net</i><span>UVR-MDX-NET Inst 1</span></div>
+                <div class="mock-li is-on"><span class="mock-check"></span><i class="mock-net">MDX-Net</i><span>UVR-MDX-NET Inst 3</span></div>
+                <div class="mock-li is-on"><span class="mock-check"></span><i class="mock-net">MDX-Net</i><span>UVR-MDX-NET Inst HQ 5</span></div>
+              </div>
+              <span class="mock-heading">ENSEMBLE ALGORITHM</span>
+              <span class="mock-combo">Max Spectrum / Min Spectrum</span>
+            </div>
+            <div class="feature-body">
+              <h3>Ensemble</h3>
+              <p>Run several models on the same song and blend their results into one cleaner separation.</p>
+            </div>
+          </article>
+
+          <!-- Card 5: Audio Tools -->
+          <article class="feature-card reveal">
+            <div class="feature-preview preview-tools" aria-hidden="true">
+              <div class="tools-stat-row">
+                <span class="tools-big-num">14</span>
+                <div class="tools-stat-stack">
+                  <span class="mock-heading">CHOOSE AUDIO TOOL</span>
+                  <span class="mock-combo">AutoMashup</span>
+                </div>
+              </div>
+              <div class="tools-mini-pills">
+                <span>Time Stretch</span>
+                <span>Matchering</span>
+                <span>Audio to MIDI</span>
+              </div>
+            </div>
+            <div class="feature-body">
+              <h3>Audio Tools</h3>
+              <p>Fourteen tools in one place, from Time Stretch to Audio to MIDI. <a href="#audio-tools" class="inline-accent-link">See the full list below.</a></p>
+            </div>
+          </article>
+
+          <!-- Card 6: Themes (Interactive Live Theme Switcher!) -->
+          <article class="feature-card feature-card-themes reveal">
+            <div class="feature-preview preview-themes">
+              <span class="theme-picker-caption" id="themePickerCaption">TRY A THEME</span>
+              <div class="theme-swatches" id="themeSwatches" role="radiogroup" aria-label="Choose a UVR6 theme for this page"></div>
+            </div>
+            <div class="feature-body">
+              <h3>Themes</h3>
+              <p>Dark, light and a whole set of color themes. Pick the one you like.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ALL FOURTEEN AUDIO TOOLS: UVR6 Help Guide Aesthetic
+         ========================================================= -->
+    <section class="section section-alt" id="audio-tools">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <h2 class="section-title">All Fourteen Audio Tools</h2>
+            <p class="section-lead">Click a group to see what's inside.</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="toggleAllToolsBtn">Expand all groups</button>
+        </div>
+
+        <div class="guide-shell reveal">
+          <div class="guide-topbar">
+            <div class="guide-topbar-left">
+              <img src="./icon.png" alt="" class="app-glyph" width="15" height="15" />
+              <span>Audio Tools</span>
+            </div>
+            <span class="guide-count-badge">14 tools</span>
+          </div>
+
+          <div class="accordion-list" id="toolsAccordion">
+
+            <div class="accordion-item is-open">
+              <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="panel-shape" id="trigger-shape">
+                <span class="accordion-accent-bar" aria-hidden="true"></span>
+                <span class="accordion-meta">
+                  <span class="accordion-index">01</span>
+                  <span class="accordion-title-group">
+                    <span class="accordion-title">Shape a Track</span>
+                  </span>
+                </span>
+                <span class="accordion-right">
+                  <span class="group-pill">4 tools</span>
+                  <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="accordion-panel" id="panel-shape" role="region" aria-labelledby="trigger-shape">
+                <div class="accordion-panel-inner">
+                  <p class="accordion-verbatim">Time Stretch, Change Pitch, Key &amp; Tempo Match and Align Inputs.</p>
+                  <ul class="tool-list">
+                    <li><span class="tool-name">Time Stretch</span><span class="tool-desc">Changes the speed without changing the pitch.</span></li>
+                    <li><span class="tool-name">Change Pitch</span><span class="tool-desc">Changes the pitch, with or without changing the speed.</span></li>
+                    <li><span class="tool-name">Key &amp; Tempo Match</span><span class="tool-desc">Puts Track A in the key and tempo of Track B.</span></li>
+                    <li><span class="tool-name">Align Inputs</span><span class="tool-desc">Lines Track B up in time with Track A, and can save the difference between them.</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-combine" id="trigger-combine">
+                <span class="accordion-accent-bar" aria-hidden="true"></span>
+                <span class="accordion-meta">
+                  <span class="accordion-index">02</span>
+                  <span class="accordion-title-group">
+                    <span class="accordion-title">Combine and Master</span>
+                  </span>
+                </span>
+                <span class="accordion-right">
+                  <span class="group-pill">4 tools</span>
+                  <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="accordion-panel" id="panel-combine" role="region" aria-labelledby="trigger-combine">
+                <div class="accordion-panel-inner">
+                  <p class="accordion-verbatim">Manual Ensemble, AutoMashup, Matchering and Phase Swapper.</p>
+                  <ul class="tool-list">
+                    <li><span class="tool-name">Manual Ensemble</span><span class="tool-desc">Merges files you already have, using an ensemble algorithm.</span></li>
+                    <li><span class="tool-name">AutoMashup</span><span class="tool-desc">Remixes one song with parts of other songs, matched to its key and tempo.</span></li>
+                    <li><span class="tool-name">Matchering</span><span class="tool-desc">Masters a target file so it sounds like a reference file.</span></li>
+                    <li><span class="tool-name">Phase Swapper</span><span class="tool-desc">Copies the phase (the timing of the sound waves) of a reference file onto a target file.</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-restore" id="trigger-restore">
+                <span class="accordion-accent-bar" aria-hidden="true"></span>
+                <span class="accordion-meta">
+                  <span class="accordion-index">03</span>
+                  <span class="accordion-title-group">
+                    <span class="accordion-title">Restore and Convert</span>
+                  </span>
+                </span>
+                <span class="accordion-right">
+                  <span class="group-pill">6 tools</span>
+                  <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="accordion-panel" id="panel-restore" role="region" aria-labelledby="trigger-restore">
+                <div class="accordion-panel-inner">
+                  <p class="accordion-verbatim">Apollo Restore, two ways to upscale audio, a denoiser for old recordings, Separate Voices and Audio to MIDI.</p>
+                  <ul class="tool-list">
+                    <li><span class="tool-name">Apollo Restore</span><span class="tool-desc">Repairs audio damaged by lossy compression, such as a low bitrate MP3.</span></li>
+                    <li><span class="tool-name">Upscale Audio (UniverSR)</span><span class="tool-desc">Rebuilds the missing high frequencies of a recording that was cut off at the top.</span></li>
+                    <li><span class="tool-name">Upscale Audio (AudioSR)</span><span class="tool-desc">Also rebuilds missing high frequencies, with a larger, slower model.</span></li>
+                    <li><span class="tool-name">Denoise Recording (Historical)</span><span class="tool-desc">Removes hiss, crackle and rumble from an old recording.</span></li>
+                    <li><span class="tool-name">Separate Voices (MedleyVox)</span><span class="tool-desc">Splits two singing voices out of one recording.</span></li>
+                    <li><span class="tool-name">Audio to MIDI</span><span class="tool-desc">Writes down the notes of a song or a stem as a MIDI file.</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         THANK YOU: Personal Developer Letter from Anjok07
+         ========================================================= -->
+    <section class="section" id="thank-you">
+      <div class="container">
+        <article class="letter-card reveal">
+          <img src="./icon.png" alt="" class="letter-watermark app-glyph" aria-hidden="true" />
+          <div class="letter-accent-line" aria-hidden="true"></div>
+
+          <div class="letter-inner">
+            <span class="micro-label">A NOTE FROM THE DEVELOPER</span>
+            <h2 class="letter-heading">Thank You</h2>
+
+            <p class="letter-lead">
+              For your patience, for sticking with UVR, and for every GitHub issue, test and kind message along the way.
+            </p>
+
+            <p class="letter-body">
+              It's been a long wait since the last big release, and you deserve to know why. I'm the only person working on the main UVR code, and UVR6 turned into a much bigger job than I expected. I didn't want to keep stacking patches on old code and risk breaking things people were already relying on. So I rebuilt it on a new foundation. Now it can run the models released since 2023, and it has room to keep growing. Life also moved at a different pace for me these past few years, and the work had to fit around it.
+            </p>
+
+            <p class="letter-body">
+              This community is the reason UVR exists. Not a single week went by without UVR on my mind. UVR6 is here for Windows now, and I hope it was worth the wait.
+            </p>
+
+            <div class="letter-signature">
+              <span class="sig-line" aria-hidden="true"></span>
+              <span class="sig-name">Anjok07</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LOOKING FOR UVR5?: Legacy Split Showcase
+         ========================================================= -->
+    <section class="section section-alt" id="uvr5">
+      <div class="container">
+        <div class="uvr5-card reveal">
+          <div class="uvr5-copy">
+            <span class="micro-label">FREE &amp; OPEN SOURCE</span>
+            <h2 class="section-title">Looking for UVR5?</h2>
+            <h3 class="uvr5-subhead">Ultimate Vocal Remover 5</h3>
+
+            <p class="body-text">
+              UVR5 is still here for anyone who wants to keep using it. It removes vocals, isolates instruments and splits songs into stems with MDX-Net, VR and Demucs models. It's free and open source, on Windows, Mac and Linux.
+            </p>
+            <p class="body-text">
+              UVR6 can run marathons because UVR5 learned how to walk. UVR6 is on Windows now. Mac follows shortly after, then Linux, and I'll announce each one right here. Until then, UVR5 has you covered on Mac and Linux.
+            </p>
+
+            <div class="uvr5-actions">
+              <a
+                href="https://github.com/Anjok07/ultimatevocalremovergui/releases/tag/v5.6"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-uvr"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>Download UVR5</span>
+              </a>
+              <span class="uvr5-platforms">Windows &middot; macOS &middot; Linux</span>
+            </div>
+          </div>
+
+          <div class="uvr5-media">
+            <div class="uvr5-frame">
+              <div class="uvr5-frame-badge">v5.6.0</div>
+              <img
+                src="https://img1.wsimg.com/isteam/ip/27b42b0b-4e5c-4246-8229-db96bd3bf24e/UVR_v5.6.png/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:600,cg:true"
+                alt="Ultimate Vocal Remover v5.6 Desktop Application"
+                loading="lazy"
+                width="379"
+                height="408"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SUPPORT UVR & CONTACT: Flowing Wave Ribbon Finale
+         ========================================================= -->
+    <section class="support-stage" id="support">
+      <canvas class="wave-canvas" id="supportWaveCanvas" aria-hidden="true"></canvas>
+      <div class="support-vignette" aria-hidden="true"></div>
+
+      <div class="container support-grid">
+        <div class="support-card support-card-primary reveal">
+          <h2 class="section-title">Support UVR</h2>
+          <p class="support-copy">
+            If UVR has helped you, please consider donating. Every donation goes back into UVR.
+          </p>
+          <a
+            href="https://www.buymeacoffee.com/uvr5"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-uvr btn-lg"
+          >
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <span>Donate</span>
+          </a>
+        </div>
+
+        <div class="support-card reveal" id="contact">
+          <h2 class="section-title">Contact</h2>
+          <p class="support-copy">
+            Questions, feedback, or inquiries regarding Ultimate Vocal Remover.
+          </p>
+          <a href="mailto:anjok@ultimatevocalremover.com" class="btn btn-ghost-dark btn-lg">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <span>Contact</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./UVR_1.ico" alt="" class="brand-app-icon brand-app-icon-sm" width="32" height="32" />
+        <div>
+          <p class="footer-title">Ultimate Vocal Remover</p>
+          <p class="footer-copy">Copyright &copy; 2026 Ultimate Vocal Remover - All Rights Reserved.</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://github.com/Anjok07/ultimatevocalremovergui/releases/tag/v6.0.1" target="_blank" rel="noopener noreferrer">Download UVR6</a>
+        <a href="https://github.com/Anjok07/ultimatevocalremovergui/releases/tag/v5.6" target="_blank" rel="noopener noreferrer">Download UVR5</a>
+        <a href="https://www.buymeacoffee.com/uvr5" target="_blank" rel="noopener noreferrer">Donate</a>
+        <a href="mailto:anjok@ultimatevocalremover.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./themes.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

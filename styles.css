@@ -1,0 +1,2159 @@
+/* ==========================================================================
+   ULTIMATE VOCAL REMOVER 6 — DESIGN SYSTEM
+   Crafted directly from UVR6 Desktop App UI:
+   Obsidian canvas, surgical 1px hairlines, luminous teal action frames,
+   tracked uppercase micro-labels, and flowing acoustic wave ribbons.
+   ========================================================================== */
+
+/* The colours of every theme are in themes.css, made from the app's own themes. */
+
+/* ==========================================================================
+   BASE & RESET
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+h1, h2, h3, h4, .brand-wordmark {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+img, video, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   SIGNATURE UVR6 TYPOGRAPHY & BUTTONS
+   ========================================================================== */
+.micro-label {
+  display: inline-block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-label);
+  margin-bottom: 12px;
+}
+
+.micro-label-inline {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-label);
+}
+
+.section {
+  padding: 108px 0;
+  position: relative;
+}
+
+.section-alt {
+  background-color: var(--bg-section-alt);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-header {
+  max-width: 680px;
+  margin-bottom: 44px;
+}
+
+.section-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.section-lead {
+  margin-top: 12px;
+  font-size: 1.08rem;
+  color: var(--text-secondary);
+}
+
+.body-text {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.body-text + .body-text {
+  margin-top: 16px;
+}
+
+.inline-accent-link {
+  color: var(--accent-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--accent-bright) 40%, transparent);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.inline-accent-link:hover {
+  color: var(--text-primary);
+  text-decoration-color: var(--accent-bright);
+}
+
+/* Signature UVR6 "Start Processing" / "Bring Over" Button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 0.94rem;
+  padding: 11px 22px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  transition: transform 0.18s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-sm {
+  font-size: 0.85rem;
+  padding: 8px 15px;
+  gap: 7px;
+}
+
+.btn-lg {
+  font-size: 0.98rem;
+  padding: 14px 28px;
+}
+
+.btn-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.btn-uvr {
+  background: var(--accent-btn-bg);
+  border-color: var(--accent-btn-border);
+  color: var(--accent-btn-text);
+  box-shadow: 0 0 0 0 var(--accent-glow);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-uvr::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.12) 50%, transparent 70%);
+  transform: translateX(-110%);
+  transition: transform 0.65s ease;
+}
+
+.btn-uvr:hover {
+  background: var(--accent-btn-bg-hover);
+  border-color: var(--accent-btn-border-hover);
+  box-shadow: 0 0 28px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.btn-uvr:hover::after {
+  transform: translateX(110%);
+}
+
+.btn-ghost {
+  background: var(--bg-elevated);
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-surface);
+  border-color: var(--border-active);
+  transform: translateY(-1px);
+}
+
+.btn-ghost-dark {
+  background: var(--bg-elevated);
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+
+.btn-ghost-dark:hover {
+  background: var(--bg-surface);
+  border-color: var(--border-active);
+  transform: translateY(-1px);
+}
+
+.btn-meta {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  color: inherit;
+  margin-left: 2px;
+}
+
+/* ==========================================================================
+   STICKY HEADER
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-header);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.header-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-app-icon {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.32));
+  transition: transform 0.2s ease;
+}
+
+.brand-link:hover .brand-app-icon {
+  transform: scale(1.04);
+}
+
+.brand-app-icon-sm {
+  width: 32px;
+  height: 32px;
+}
+
+.brand-wordmark {
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1;
+}
+
+.brand-uvr {
+  color: var(--logo-ink);
+}
+
+.brand-six {
+  font-size: 1.1em;
+  font-weight: 700;
+  line-height: 0.94;
+  margin-left: 1px;
+  transform: translateY(1px);
+  background: linear-gradient(135deg, var(--six-a) 0%, var(--six-b) 36%, var(--six-c) 68%, var(--six-d) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-nav a {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 7px 12px;
+  border-radius: 6px;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.site-nav a:hover {
+  color: var(--text-primary);
+  background: var(--accent-soft);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Authentic UVR6 Top-Right Dark/Light Toggle Pill (Screenshots 2 & 3) */
+.theme-pill-toggle {
+  padding: 2px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.toggle-track {
+  width: 46px;
+  height: 25px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.theme-pill-toggle:hover .toggle-track {
+  border-color: var(--accent-bright);
+}
+
+.toggle-thumb {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--toggle-ink);
+  color: var(--stage-bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(21px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.toggle-thumb svg {
+  width: 12px;
+  height: 12px;
+}
+
+.toggle-thumb .icon-sun {
+  display: none;
+}
+
+[data-mode="light"] .toggle-thumb {
+  transform: translateX(0);
+}
+
+[data-mode="light"] .toggle-thumb .icon-moon {
+  display: none;
+}
+
+[data-mode="light"] .toggle-thumb .icon-sun {
+  display: block;
+}
+
+.mobile-menu-btn {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 7px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.mobile-menu-btn span {
+  width: 16px;
+  height: 1.5px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: transform 0.25s ease;
+}
+
+.mobile-menu-btn.is-open span:first-child {
+  transform: translateY(3.25px) rotate(45deg);
+}
+
+.mobile-menu-btn.is-open span:last-child {
+  transform: translateY(-3.25px) rotate(-45deg);
+}
+
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 24px 20px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+}
+
+.mobile-nav.is-open {
+  display: flex;
+}
+
+.mobile-nav a {
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.mobile-nav a:hover {
+  color: var(--text-primary);
+  background: var(--accent-soft);
+}
+
+.mobile-nav-cta {
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   HERO STAGE — Always Deep Obsidian Acoustic Canvas for logo.webp + Waves
+   ========================================================================== */
+.hero-stage {
+  position: relative;
+  background: linear-gradient(180deg, var(--stage-bg) 0%, var(--stage-bg) 62%, var(--bg-canvas) 100%);
+  color: var(--text-primary);
+  padding: 96px 0 88px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.wave-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 42%, transparent 25%, rgba(var(--stage-rgb), 0.72) 100%),
+    linear-gradient(180deg, rgba(var(--stage-rgb), 0.45) 0%, transparent 22%, transparent 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.release-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-elevated) 78%, transparent);
+  border: 1px solid var(--border-default);
+  backdrop-filter: blur(10px);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  color: var(--accent-label);
+  margin-bottom: 34px;
+}
+
+.status-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  box-shadow: 0 0 10px var(--accent-bright);
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+
+.hero-logo-wrap {
+  margin-bottom: 34px;
+  padding: 12px 24px;
+  position: relative;
+}
+
+.hero-logo {
+  width: min(460px, 82vw);
+  height: auto;
+  filter: var(--logo-shadow);
+}
+
+.hero-title {
+  font-size: clamp(2.15rem, 4.6vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
+}
+
+.hero-subtitle {
+  max-width: 660px;
+  font-size: clamp(1.04rem, 1.8vw, 1.18rem);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  text-wrap: balance;
+  margin-bottom: 36px;
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 42px;
+}
+
+
+.btn-hero-primary {
+  min-width: 258px;
+}
+
+/* Platform Readiness Strip */
+.platform-strip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.platform-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--bg-elevated) 80%, transparent);
+  border: 1px solid var(--border-default);
+  backdrop-filter: blur(8px);
+  font-size: 0.82rem;
+}
+
+.platform-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.platform-pill.is-ready {
+  border-color: var(--accent-btn-border);
+  background: var(--accent-soft);
+}
+
+.platform-pill.is-ready .platform-dot {
+  background: var(--accent-bright);
+  box-shadow: 0 0 8px var(--accent-bright);
+}
+
+.platform-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.platform-state {
+  color: var(--text-muted);
+}
+
+.platform-pill.is-ready .platform-state {
+  color: var(--accent-label);
+}
+
+/* Signature UVR6 Splash Loading Bar Accent */
+.hero-progress-accent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+
+.hero-progress-fill {
+  height: 100%;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, var(--accent-bright), var(--wave-secondary), transparent);
+  animation: sweepLine 6.5s ease-in-out infinite;
+}
+
+@keyframes sweepLine {
+  0% { transform: translateX(-110%); }
+  50% { transform: translateX(170%); }
+  100% { transform: translateX(300%); }
+}
+
+/* ==========================================================================
+   DESKTOP APP WINDOW FRAME (QUICK TOUR)
+   ========================================================================== */
+.app-window {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-window);
+}
+
+.app-window-bar {
+  height: 44px;
+  padding: 0 16px;
+  background: var(--bg-inset);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.app-window-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.app-window-tabs {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 6px;
+  background: #121619;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.mini-tab {
+  font-size: 0.73rem;
+  padding: 3px 13px;
+  border-radius: 4px;
+  color: #7d8993;
+}
+
+.mini-tab.is-active {
+  color: #f0f5f8;
+  background: #171c20;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+}
+
+.app-window-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  opacity: 0.55;
+}
+
+.win-ctrl {
+  display: inline-block;
+  position: relative;
+}
+
+.win-min {
+  width: 10px;
+  height: 1px;
+  background: var(--text-secondary);
+}
+
+.win-max {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--text-secondary);
+}
+
+.win-close {
+  width: 10px;
+  height: 10px;
+}
+
+.win-close::before,
+.win-close::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 10px;
+  height: 1px;
+  background: var(--text-secondary);
+}
+
+.win-close::before { transform: rotate(45deg); }
+.win-close::after { transform: rotate(-45deg); }
+
+.video-viewport {
+  position: relative;
+  background: #06080a;
+  aspect-ratio: 16 / 9;
+}
+
+.tour-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.app-window-footer {
+  padding: 11px 18px;
+  background: var(--console-bg);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.console-stamp {
+  color: var(--console-text);
+}
+
+/* ==========================================================================
+   UVR6 COMMAND LINE SECTION
+   ========================================================================== */
+.cli-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.cli-copy .section-title {
+  margin-bottom: 18px;
+}
+
+.cli-highlights {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cli-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  font-size: 0.83rem;
+  color: var(--text-primary);
+}
+
+.cli-chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+}
+
+/* Authentic UVR6 Console Box */
+.console-panel {
+  background: var(--console-bg);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+}
+
+.console-header {
+  padding: 12px 14px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.console-segmented {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 6px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-default);
+  gap: 2px;
+}
+
+.seg-btn {
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.seg-btn:hover {
+  color: var(--text-primary);
+}
+
+.seg-btn.is-active {
+  background: var(--seg-bg);
+  color: var(--seg-text);
+  border-color: var(--seg-border);
+}
+
+.console-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-btn-border);
+  color: var(--accent-bright);
+}
+
+.console-body {
+  padding: 20px 18px;
+  min-height: 222px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  line-height: 1.72;
+  background: var(--console-bg);
+}
+
+.console-line {
+  display: block;
+  margin-bottom: 4px;
+  word-break: break-word;
+}
+
+.console-line.is-head {
+  color: var(--text-secondary);
+}
+
+.console-line.is-cmd {
+  color: var(--text-primary);
+}
+
+.console-line.is-cmd .prompt {
+  color: var(--accent-bright);
+  margin-right: 8px;
+}
+
+.console-line.is-dim {
+  color: var(--console-text);
+}
+
+.console-line.is-ok {
+  color: var(--accent-bright);
+}
+
+.console-progress-wrap {
+  padding: 13px 18px 16px;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.console-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.console-pct {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+/* Authentic UVR6 Progress Bar from Splash Screen (Screenshot 1) */
+.uvr-progress-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--border-default);
+  overflow: hidden;
+}
+
+.uvr-progress-bar {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   WHAT'S NEW — 6-CARD STUDIO BENTO GRID
+   ========================================================================== */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.feature-card {
+  position: relative;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: 11px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: var(--shadow-card);
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+    var(--accent-soft),
+    transparent 65%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.feature-card:hover {
+  border-color: var(--accent-btn-border);
+  transform: translateY(-3px);
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+.feature-preview {
+  height: 186px;
+  padding: 16px 18px;
+  background: var(--bg-inset);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-body {
+  padding: 22px 22px 24px;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.feature-kicker {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-label);
+  margin-bottom: 8px;
+}
+
+.feature-body h3 {
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.feature-body p {
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* Micro-Preview 1: Interface */
+.preview-interface {
+  gap: 9px;
+}
+
+.mock-seg-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+.mock-seg {
+  padding: 4px 2px;
+  border-radius: 4px;
+}
+
+.mock-seg.is-active {
+  color: var(--seg-text);
+  background: var(--seg-bg);
+  border: 1px solid var(--seg-border);
+}
+
+.mock-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.mock-btn-outline {
+  font-size: 0.64rem;
+  padding: 5px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.mock-input-line {
+  flex: 1;
+  height: 23px;
+  border-radius: 4px;
+  border: 1px solid var(--field-border);
+  background: var(--field-bg);
+}
+
+.mock-btn-primary {
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 5px;
+  background: var(--accent-btn-bg);
+  border: 1px solid var(--accent-btn-border);
+  color: var(--accent-btn-text);
+}
+
+/* Micro-Preview 2: Download Center */
+.preview-download-center {
+  gap: 8px;
+}
+
+.mock-search-bar {
+  display: block;
+  padding: 5px 10px;
+  border-radius: 5px;
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.mock-search-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+}
+
+.mock-table {
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  overflow: hidden;
+  font-size: 0.66rem;
+}
+
+.mock-tr {
+  display: grid;
+  grid-template-columns: 1.1fr 0.62fr 1.3fr 0.72fr;
+  gap: 4px;
+  white-space: nowrap;
+  align-items: center;
+  padding: 4px 9px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.mock-th {
+  border-top: none;
+  color: var(--text-secondary);
+}
+
+.mock-tr span {
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+.mock-badge-teal {
+  color: var(--accent-bright);
+  font-weight: 600;
+  text-align: right;
+}
+
+.mock-badge-dim {
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* Micro-Preview 3: New Architectures */
+.preview-arch {
+  align-items: center;
+  gap: 14px;
+}
+
+.arch-node-stage {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+}
+
+.arch-hex-icon {
+  position: relative;
+  z-index: 2;
+}
+
+.arch-rings span {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-btn-border);
+  opacity: 0.32;
+}
+
+.arch-rings span:last-child {
+  inset: -14px;
+  opacity: 0.15;
+}
+
+.arch-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.arch-tags span {
+  font-size: 0.66rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+/* Micro-Preview 4: Ensemble */
+.preview-ensemble {
+  gap: 5px;
+}
+
+.ensemble-svg {
+  width: 100%;
+  height: 82px;
+}
+
+.ensemble-labels {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Micro-Preview 5: Audio Tools */
+.preview-tools {
+  gap: 14px;
+}
+
+.tools-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tools-big-num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(155deg, var(--accent-bright), var(--wave-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tools-stat-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tools-stat-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--accent-label);
+}
+
+.tools-stat-sub {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.tools-mini-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tools-mini-pills span {
+  font-size: 0.68rem;
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+}
+
+/* Micro-Preview 6: Interactive Theme Swatches */
+.preview-themes {
+  gap: 10px;
+}
+
+.theme-picker-caption {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--accent-label);
+}
+
+.theme-swatches {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.theme-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-swatch:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.theme-swatch.is-active {
+  border-color: var(--accent-btn-border);
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+.swatch-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   ALL FOURTEEN AUDIO TOOLS — UVR6 HELP GUIDE WINDOW STYLE
+   ========================================================================== */
+.guide-shell {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.guide-topbar {
+  padding: 13px 20px;
+  background: var(--bg-inset);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.82rem;
+}
+
+.guide-topbar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.guide-count-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--accent-label);
+}
+
+.accordion-item {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.accordion-item:last-child {
+  border-bottom: none;
+}
+
+.accordion-trigger {
+  width: 100%;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  position: relative;
+  transition: background-color 0.22s ease;
+}
+
+.accordion-trigger:hover {
+  background: var(--bg-surface);
+}
+
+.accordion-item.is-open .accordion-trigger {
+  background: var(--accent-soft);
+}
+
+/* Exact Vertical 3px Teal Indicator Bar from UVR6 Help Guide (Screenshot 4) */
+.accordion-accent-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent-bright);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.accordion-item.is-open .accordion-accent-bar {
+  opacity: 1;
+}
+
+.accordion-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.accordion-index {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--accent-label);
+  width: 24px;
+}
+
+.accordion-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.accordion-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.accordion-sub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.accordion-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.group-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+}
+
+.accordion-chevron {
+  width: 18px;
+  height: 18px;
+  color: var(--text-secondary);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.accordion-item.is-open .accordion-chevron {
+  transform: rotate(180deg);
+  color: var(--accent-bright);
+}
+
+/* Smooth Grid-Row Accordion Transition */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-item.is-open .accordion-panel {
+  grid-template-rows: 1fr;
+}
+
+.accordion-panel-inner {
+  overflow: hidden;
+  padding: 0 24px 0 66px;
+}
+
+.accordion-item.is-open .accordion-panel-inner {
+  padding-top: 18px;
+  padding-bottom: 24px;
+}
+
+.accordion-verbatim {
+  font-size: 1rem;
+  color: var(--text-primary);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.tool-tag-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tool-tag {
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.tool-tag:hover {
+  border-color: var(--accent-btn-border);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   THANK YOU — PERSONAL DEVELOPER LETTER
+   ========================================================================== */
+.letter-card {
+  position: relative;
+  max-width: 820px;
+  margin: 0 auto;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.letter-accent-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--accent-bright), var(--wave-secondary));
+}
+
+.letter-watermark {
+  position: absolute;
+  right: -36px;
+  bottom: -36px;
+  width: 240px;
+  height: 240px;
+  opacity: 0.045;
+  pointer-events: none;
+}
+
+.letter-inner {
+  position: relative;
+  z-index: 2;
+  padding: 52px 56px;
+}
+
+.letter-heading {
+  font-size: clamp(1.7rem, 2.8vw, 2.2rem);
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+}
+
+.letter-lead {
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.65;
+  margin-bottom: 22px;
+}
+
+.letter-body {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.82;
+}
+
+.letter-body + .letter-body {
+  margin-top: 18px;
+}
+
+.letter-signature {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sig-line {
+  width: 34px;
+  height: 1px;
+  background: var(--accent-bright);
+}
+
+.sig-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   LOOKING FOR UVR5?
+   ========================================================================== */
+.uvr5-card {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  padding: 48px;
+  box-shadow: var(--shadow-card);
+}
+
+.uvr5-subhead {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--accent-label);
+  margin: 8px 0 20px;
+}
+
+.uvr5-actions {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.uvr5-platforms {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.uvr5-media {
+  display: flex;
+  justify-content: center;
+}
+
+.uvr5-frame {
+  position: relative;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.uvr5-frame:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-btn-border);
+}
+
+.uvr5-frame img {
+  border-radius: 6px;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+}
+
+.uvr5-frame-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(10, 12, 14, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #dbe4ec;
+  backdrop-filter: blur(6px);
+}
+
+/* ==========================================================================
+   SUPPORT UVR & CONTACT — WAVE RIBBON FINALE
+   ========================================================================== */
+.support-stage {
+  position: relative;
+  background: var(--stage-bg);
+  color: var(--text-primary);
+  padding: 108px 0;
+  overflow: hidden;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.support-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 50%, transparent 25%, rgba(var(--stage-rgb), 0.8) 100%),
+    linear-gradient(180deg, rgba(var(--stage-rgb), 0.82) 0%, transparent 22%, transparent 78%, rgba(var(--stage-rgb), 0.9) 100%);
+}
+
+.support-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 24px;
+}
+
+.support-card {
+  background: color-mix(in srgb, var(--bg-elevated) 82%, transparent);
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  padding: 44px 40px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.support-card-primary {
+  border-color: var(--accent-btn-border);
+  box-shadow: var(--shadow-card);
+}
+
+.support-card .section-title {
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.support-copy {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 30px;
+  max-width: 480px;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer {
+  background: var(--bg-canvas);
+  border-top: 1px solid var(--border-subtle);
+  padding: 36px 0;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.footer-copy {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  transition: color 0.18s ease;
+}
+
+.footer-links a:hover {
+  color: var(--accent-bright);
+}
+
+/* ==========================================================================
+   SCROLL REVEAL ANIMATION
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .status-pulse, .hero-progress-fill { animation: none; }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cli-grid,
+  .uvr5-card,
+  .support-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-window-tabs {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .site-nav,
+  .header-download {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .section {
+    padding: 76px 0;
+  }
+
+  .hero-stage {
+    padding: 72px 0 68px;
+  }
+
+  .letter-inner {
+    padding: 36px 28px;
+  }
+
+  .uvr5-card {
+    padding: 32px 24px;
+  }
+
+  .support-card {
+    padding: 32px 26px;
+  }
+}
+
+@media (max-width: 600px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .accordion-trigger {
+    padding: 18px 16px;
+  }
+
+  .accordion-meta {
+    gap: 12px;
+  }
+
+  .accordion-panel-inner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .group-pill {
+    display: none;
+  }
+
+  .hero-cta-row {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .hero-cta-row .btn {
+    width: 100%;
+  }
+
+  .console-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Prepared copy, 12 Dec 2026: the top download button's label was cut on phones */
+@media (max-width: 600px) {
+  .hero-cta-row .btn {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .btn-hero-primary {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .btn-hero-primary .btn-meta {
+    display: none;
+  }
+}
+
+
+/* ==========================================================================
+   Added 12 Dec 2026: small copies of the app's own controls for the cards,
+   the tool list with what each tool does, and the app's themes
+   ========================================================================== */
+.mock-heading {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--accent-label);
+  margin-bottom: 3px;
+}
+
+.mock-combo {
+  display: block;
+  position: relative;
+  font-size: 0.66rem;
+  padding: 4px 20px 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--field-border);
+  background: var(--field-bg);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mock-combo::after {
+  content: '';
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid var(--text-secondary);
+  border-bottom: 1.5px solid var(--text-secondary);
+  transform: translateY(-70%) rotate(45deg);
+}
+
+.mock-cols {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 8px;
+}
+
+.mock-cols .mock-combo {
+  font-size: 0.6rem;
+  padding-left: 6px;
+  padding-right: 16px;
+}
+
+.mock-cols > div {
+  min-width: 0;
+}
+
+.mock-btn-outline {
+  color: var(--text-primary);
+}
+
+.mock-search-wrap .mock-heading {
+  text-align: left;
+}
+
+.mock-net,
+.mock-status {
+  font-style: normal;
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-size: 0.6rem;
+}
+
+.mock-net {
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.mock-status {
+  background: color-mix(in srgb, var(--success) 22%, transparent);
+  color: var(--success);
+}
+
+.mock-list {
+  border-radius: 5px;
+  border: 1px solid var(--field-border);
+  background: var(--field-bg);
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.mock-li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 8px;
+  font-size: 0.66rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.mock-li.is-on {
+  background: var(--accent-soft);
+}
+
+.mock-check {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1px solid var(--text-secondary);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.mock-li.is-on .mock-check {
+  border-color: var(--accent-bright);
+}
+
+.mock-li.is-on .mock-check::after {
+  content: '';
+  position: absolute;
+  left: 2.5px;
+  top: 0;
+  width: 3px;
+  height: 6px;
+  border-right: 1.5px solid var(--accent-bright);
+  border-bottom: 1.5px solid var(--accent-bright);
+  transform: rotate(40deg);
+}
+
+.tools-stat-stack {
+  flex: 1;
+  min-width: 0;
+}
+
+.tools-stat-stack .mock-heading {
+  text-align: left;
+}
+
+.preview-arch {
+  gap: 12px;
+}
+
+/* the tool list: the app's own names, and what each one does */
+.tool-list {
+  list-style: none;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.tool-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  gap: 6px 24px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tool-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.tool-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.tool-desc {
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.accordion-verbatim {
+  margin-bottom: 14px;
+}
+
+/* the sun and moon switch on a light theme */
+[data-mode="light"] .toggle-thumb {
+  background: var(--toggle-ink);
+  color: var(--stage-bg);
+}
+
+/* UVR Classic and UVR Classic Light use UVR5's font, as they do in the app */
+[data-classic] h1,
+[data-classic] h2,
+[data-classic] h3,
+[data-classic] .brand-wordmark,
+[data-classic] .btn,
+[data-classic] .accordion-title,
+[data-classic] .tool-name,
+[data-classic] .micro-label,
+[data-classic] .mock-heading {
+  font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
+}
+
+@media (max-width: 600px) {
+  .tool-list li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+.theme-swatch {
+  white-space: nowrap;
+}
+
+/* the app's glyph drawn in the theme's logo ink, as the app does on its light themes */
+.app-glyph {
+  background: var(--logo-ink);
+  -webkit-mask: url("./icon.png") center / contain no-repeat;
+  mask: url("./icon.png") center / contain no-repeat;
+  object-position: -9999px -9999px;
+}
