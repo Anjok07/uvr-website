@@ -570,6 +570,15 @@ button {
   margin-bottom: 36px;
 }
 
+.hero-tagline {
+  font-size: clamp(0.98rem, 1.6vw, 1.08rem);
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
+  margin-top: -4px;
+  margin-bottom: 14px;
+}
+
 .hero-cta-row {
   display: flex;
   align-items: center;
