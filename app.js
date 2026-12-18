@@ -1,7 +1,7 @@
 /* ==========================================================================
    ULTIMATE VOCAL REMOVER 6: INTERACTIVE ENGINE
    - Flowing Emerald -> Teal -> Cobalt acoustic ribbon waves + bokeh particles
-   - Theme picker with the app's own twelve themes, six dark and their light matches
+   - Theme picker with the app's own 22 themes, 11 dark and their light matches
    - Interactive CLI console tabs & UVR6 progress bar
    - Accessible Audio Tools Help-Guide accordion
    - Subtle card spotlight & scroll reveals
@@ -29,7 +29,7 @@
   const heroLogo = document.getElementById('heroLogo');
   const metaThemeColor = document.querySelector('meta[name="theme-color"]');
 
-  // The picker shows the six themes of the family in use: the dark ones, or their light matches.
+  // The picker shows the 11 themes of the family in use: the dark ones, or their light matches.
   function renderSwatches() {
     if (!swatchBox) return;
     const light = !THEMES[activeTheme].dark;

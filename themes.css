@@ -50,6 +50,104 @@
   --logo-shadow: drop-shadow(0 12px 38px rgba(0, 0, 0, 0.65));
 }
 
+/* UVR Ultra Dark */
+[data-theme="ultra-dark"] {
+  --bg-canvas: #000000;
+  --bg-section-alt: #060607;
+  --bg-elevated: #0a0a0b;
+  --bg-surface: #171718;
+  --bg-inset: #000000;
+  --bg-header: rgba(0, 0, 0, 0.82);
+  --border-subtle: #141417;
+  --border-default: #1e1e22;
+  --border-strong: #4e4e51;
+  --border-active: #86868d;
+  --text-primary: #dededf;
+  --text-secondary: #86868d;
+  --text-muted: #66666e;
+  --accent: #13849f;
+  --accent-bright: #1ba6c6;
+  --accent-label: #6d9eac;
+  --accent-btn-bg: #09252b;
+  --accent-btn-bg-hover: #0b3d48;
+  --accent-btn-border: #13849f;
+  --accent-btn-border-hover: #1ba6c6;
+  --accent-btn-text: #dededf;
+  --accent-soft: rgba(19, 132, 159, 0.13);
+  --accent-glow: rgba(27, 166, 198, 0.24);
+  --wave-secondary: #0e4460;
+  --stage-bg: #000000;
+  --stage-rgb: 0, 0, 0;
+  --logo-ink: #dededf;
+  --logo-sub: #13849f;
+  --six-a: #07665e;
+  --six-b: #0a6662;
+  --six-c: #0c5b63;
+  --six-d: #0e4561;
+  --toggle-ink: #d5dee2;
+  --console-bg: #0a0a0b;
+  --console-text: #8b9ea5;
+  --success: #4a9f6a;
+  --seg-bg: #000000;
+  --seg-border: #86868d;
+  --seg-text: #dededf;
+  --field-bg: #0a0a0b;
+  --field-border: #1e1e22;
+  --hero-logo: url("./media/logo_ultra-dark.png");
+  --shadow-window: 0 32px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --logo-shadow: drop-shadow(0 12px 38px rgba(0, 0, 0, 0.65));
+}
+
+/* UVR Obsidian */
+[data-theme="obsidian"] {
+  --bg-canvas: #090b0d;
+  --bg-section-alt: #0d1013;
+  --bg-elevated: #121619;
+  --bg-surface: #1f2326;
+  --bg-inset: #050709;
+  --bg-header: rgba(9, 11, 13, 0.82);
+  --border-subtle: #1a1f24;
+  --border-default: #272d33;
+  --border-strong: #575d62;
+  --border-active: #a2aeb8;
+  --text-primary: #e8edf1;
+  --text-secondary: #a2aeb8;
+  --text-muted: #697580;
+  --accent: #1c95a8;
+  --accent-bright: #2ec4d6;
+  --accent-label: #6fa3b0;
+  --accent-btn-bg: #0b2a33;
+  --accent-btn-bg-hover: #0d3e4a;
+  --accent-btn-border: #1c95a8;
+  --accent-btn-border-hover: #2ec4d6;
+  --accent-btn-text: #e8edf1;
+  --accent-soft: rgba(28, 149, 168, 0.13);
+  --accent-glow: rgba(46, 196, 214, 0.24);
+  --wave-secondary: #1e7cb8;
+  --stage-bg: #090b0d;
+  --stage-rgb: 9, 11, 13;
+  --logo-ink: #e8edf1;
+  --logo-sub: #58a6b6;
+  --six-a: #07665e;
+  --six-b: #0a6662;
+  --six-c: #0c5b63;
+  --six-d: #0e4561;
+  --toggle-ink: #dde7ec;
+  --console-bg: #121619;
+  --console-text: #8fa1a9;
+  --success: #52ab76;
+  --seg-bg: #0d3e4a;
+  --seg-border: #1c95a8;
+  --seg-text: #e8edf1;
+  --field-bg: #121619;
+  --field-border: #272d33;
+  --hero-logo: url("./media/logo_obsidian.png");
+  --shadow-window: 0 32px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --logo-shadow: drop-shadow(0 12px 38px rgba(0, 0, 0, 0.65));
+}
+
 /* UVR Classic */
 [data-theme="classic"] {
   --bg-canvas: #0e0e0f;
@@ -295,6 +393,153 @@
   --logo-shadow: drop-shadow(0 12px 38px rgba(0, 0, 0, 0.65));
 }
 
+/* UVR Amber */
+[data-theme="amber"] {
+  --bg-canvas: #0c0a08;
+  --bg-section-alt: #120f0c;
+  --bg-elevated: #181410;
+  --bg-surface: #25211c;
+  --bg-inset: #070605;
+  --bg-header: rgba(12, 10, 8, 0.82);
+  --border-subtle: #241d15;
+  --border-default: #332a1f;
+  --border-strong: #625a4f;
+  --border-active: #b0a691;
+  --text-primary: #efeae0;
+  --text-secondary: #b0a691;
+  --text-muted: #7a715f;
+  --accent: #d98218;
+  --accent-bright: #f5ab3b;
+  --accent-label: #cfa268;
+  --accent-btn-bg: #33200a;
+  --accent-btn-bg-hover: #5e360c;
+  --accent-btn-border: #d98218;
+  --accent-btn-border-hover: #f5ab3b;
+  --accent-btn-text: #efeae0;
+  --accent-soft: rgba(217, 130, 24, 0.13);
+  --accent-glow: rgba(245, 171, 59, 0.24);
+  --wave-secondary: #b6621e;
+  --stage-bg: #0c0a08;
+  --stage-rgb: 12, 10, 8;
+  --logo-ink: #efeae0;
+  --logo-sub: #d49f5c;
+  --six-a: #947651;
+  --six-b: #947953;
+  --six-c: #928155;
+  --six-d: #8f8d56;
+  --toggle-ink: #efe6d6;
+  --console-bg: #181410;
+  --console-text: #aba08b;
+  --success: #5fae7a;
+  --seg-bg: #5e360c;
+  --seg-border: #d98218;
+  --seg-text: #efeae0;
+  --field-bg: #181410;
+  --field-border: #332a1f;
+  --hero-logo: url("./media/logo_amber.png");
+  --shadow-window: 0 32px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --logo-shadow: drop-shadow(0 12px 38px rgba(0, 0, 0, 0.65));
+}
+
+/* UVR Cobalt */
+[data-theme="cobalt"] {
+  --bg-canvas: #080b10;
+  --bg-section-alt: #0c1018;
+  --bg-elevated: #111622;
+  --bg-surface: #1e232f;
+  --bg-inset: #05070b;
+  --bg-header: rgba(8, 11, 16, 0.82);
+  --border-subtle: #19202e;
+  --border-default: #262e42;
+  --border-strong: #565e6f;
+  --border-active: #9eabc0;
+  --text-primary: #e8edf6;
+  --text-secondary: #9eabc0;
+  --text-muted: #6a7689;
+  --accent: #2f7df6;
+  --accent-bright: #53b3ff;
+  --accent-label: #7aa6d8;
+  --accent-btn-bg: #101f3c;
+  --accent-btn-bg-hover: #143872;
+  --accent-btn-border: #2f7df6;
+  --accent-btn-border-hover: #53b3ff;
+  --accent-btn-text: #e8edf6;
+  --accent-soft: rgba(47, 125, 246, 0.13);
+  --accent-glow: rgba(83, 179, 255, 0.24);
+  --wave-secondary: #2f7df6;
+  --stage-bg: #080b10;
+  --stage-rgb: 8, 11, 16;
+  --logo-ink: #e8edf6;
+  --logo-sub: #6ea9e6;
+  --six-a: #5e769c;
+  --six-b: #60759c;
+  --six-c: #616e9a;
+  --six-d: #646398;
+  --toggle-ink: #dfe7f2;
+  --console-bg: #111622;
+  --console-text: #93a3b8;
+  --success: #55b07a;
+  --seg-bg: #143872;
+  --seg-border: #2f7df6;
+  --seg-text: #e8edf6;
+  --field-bg: #111622;
+  --field-border: #262e42;
+  --hero-logo: url("./media/logo_cobalt.png");
+  --shadow-window: 0 32px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --logo-shadow: drop-shadow(0 12px 38px rgba(0, 0, 0, 0.65));
+}
+
+/* UVR Emerald */
+[data-theme="emerald"] {
+  --bg-canvas: #080c0a;
+  --bg-section-alt: #0c120f;
+  --bg-elevated: #111915;
+  --bg-surface: #1e2622;
+  --bg-inset: #050806;
+  --bg-header: rgba(8, 12, 10, 0.82);
+  --border-subtle: #18231e;
+  --border-default: #25342d;
+  --border-strong: #55635c;
+  --border-active: #9bb0a6;
+  --text-primary: #e6f0eb;
+  --text-secondary: #9bb0a6;
+  --text-muted: #66796f;
+  --accent: #10a370;
+  --accent-bright: #34d399;
+  --accent-label: #6bb598;
+  --accent-btn-bg: #0b2c21;
+  --accent-btn-bg-hover: #0b4632;
+  --accent-btn-border: #10a370;
+  --accent-btn-border-hover: #34d399;
+  --accent-btn-text: #e6f0eb;
+  --accent-soft: rgba(16, 163, 112, 0.13);
+  --accent-glow: rgba(52, 211, 153, 0.24);
+  --wave-secondary: #0e9a94;
+  --stage-bg: #080c0a;
+  --stage-rgb: 8, 12, 10;
+  --logo-ink: #e6f0eb;
+  --logo-sub: #58b896;
+  --six-a: #458c74;
+  --six-b: #478c76;
+  --six-c: #498a7e;
+  --six-d: #4a8488;
+  --toggle-ink: #dcebe4;
+  --console-bg: #111915;
+  --console-text: #93aba0;
+  --success: #5fb27c;
+  --seg-bg: #0b4632;
+  --seg-border: #10a370;
+  --seg-text: #e6f0eb;
+  --field-bg: #111915;
+  --field-border: #25342d;
+  --hero-logo: url("./media/logo_emerald.png");
+  --shadow-window: 0 32px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --logo-shadow: drop-shadow(0 12px 38px rgba(0, 0, 0, 0.65));
+}
+
 /* UVR Light */
 [data-theme="light"] {
   --bg-canvas: #e7eae9;
@@ -339,6 +584,104 @@
   --field-bg: #dde2e3;
   --field-border: #a9b3b9;
   --hero-logo: url("./media/logo_light.png");
+  --shadow-window: 0 24px 64px rgba(10, 22, 34, 0.14), 0 0 0 1px rgba(14, 24, 34, 0.08);
+  --shadow-card: 0 8px 24px rgba(10, 22, 34, 0.06);
+  --logo-shadow: none;
+}
+
+/* UVR Ultra Light */
+[data-theme="ultra-light"] {
+  --bg-canvas: #f3f4f5;
+  --bg-section-alt: #fbfbfc;
+  --bg-elevated: #ffffff;
+  --bg-surface: #f0f1f1;
+  --bg-inset: #e8eaec;
+  --bg-header: rgba(255, 255, 255, 0.82);
+  --border-subtle: #cfd4d8;
+  --border-default: #9ea6ac;
+  --border-strong: #798085;
+  --border-active: #3b444b;
+  --text-primary: #0b0e10;
+  --text-secondary: #3b444b;
+  --text-muted: #59636a;
+  --accent: #0a6577;
+  --accent-bright: #085363;
+  --accent-label: #2f6470;
+  --accent-btn-bg: #0a6577;
+  --accent-btn-bg-hover: #085566;
+  --accent-btn-border: #0a6577;
+  --accent-btn-border-hover: #085363;
+  --accent-btn-text: #ffffff;
+  --accent-soft: rgba(10, 101, 119, 0.1);
+  --accent-glow: rgba(8, 83, 99, 0.18);
+  --wave-secondary: #0e4460;
+  --stage-bg: #ffffff;
+  --stage-rgb: 255, 255, 255;
+  --logo-ink: #17434e;
+  --logo-sub: #0a6577;
+  --six-a: #07665e;
+  --six-b: #0a6662;
+  --six-c: #0c5b63;
+  --six-d: #0e4561;
+  --toggle-ink: #1b3840;
+  --console-bg: #e8eaec;
+  --console-text: #2f4046;
+  --success: #2b7549;
+  --seg-bg: #0a6577;
+  --seg-border: #0a6577;
+  --seg-text: #ffffff;
+  --field-bg: #e8eaec;
+  --field-border: #9ea6ac;
+  --hero-logo: url("./media/logo_ultra-light.png");
+  --shadow-window: 0 24px 64px rgba(10, 22, 34, 0.14), 0 0 0 1px rgba(14, 24, 34, 0.08);
+  --shadow-card: 0 8px 24px rgba(10, 22, 34, 0.06);
+  --logo-shadow: none;
+}
+
+/* UVR Obsidian Light */
+[data-theme="obsidian-light"] {
+  --bg-canvas: #eef1f3;
+  --bg-section-alt: #f7f9fa;
+  --bg-elevated: #ffffff;
+  --bg-surface: #f1f1f2;
+  --bg-inset: #e2e7ea;
+  --bg-header: rgba(246, 249, 250, 0.82);
+  --border-subtle: #cdd4d9;
+  --border-default: #a5afb7;
+  --border-strong: #808991;
+  --border-active: #3f4c57;
+  --text-primary: #10171e;
+  --text-secondary: #3f4c57;
+  --text-muted: #5f6c77;
+  --accent: #0f6f80;
+  --accent-bright: #0b5a68;
+  --accent-label: #2c626d;
+  --accent-btn-bg: #0f6f80;
+  --accent-btn-bg-hover: #0c5f6e;
+  --accent-btn-border: #0f6f80;
+  --accent-btn-border-hover: #0b5a68;
+  --accent-btn-text: #ffffff;
+  --accent-soft: rgba(15, 111, 128, 0.1);
+  --accent-glow: rgba(11, 90, 104, 0.18);
+  --wave-secondary: #1e7cb8;
+  --stage-bg: #f6f9fa;
+  --stage-rgb: 246, 249, 250;
+  --logo-ink: #143d49;
+  --logo-sub: #0f6f80;
+  --six-a: #07665e;
+  --six-b: #0a6662;
+  --six-c: #0c5b63;
+  --six-d: #0e4561;
+  --toggle-ink: #1c3a42;
+  --console-bg: #e2e7ea;
+  --console-text: #33464c;
+  --success: #2b7549;
+  --seg-bg: #0f6f80;
+  --seg-border: #0f6f80;
+  --seg-text: #ffffff;
+  --field-bg: #e2e7ea;
+  --field-border: #a5afb7;
+  --hero-logo: url("./media/logo_obsidian-light.png");
   --shadow-window: 0 24px 64px rgba(10, 22, 34, 0.14), 0 0 0 1px rgba(14, 24, 34, 0.08);
   --shadow-card: 0 8px 24px rgba(10, 22, 34, 0.06);
   --logo-shadow: none;
@@ -584,6 +927,153 @@
   --field-bg: #ded8e5;
   --field-border: #b5abc2;
   --hero-logo: url("./media/logo_lavender.png");
+  --shadow-window: 0 24px 64px rgba(10, 22, 34, 0.14), 0 0 0 1px rgba(14, 24, 34, 0.08);
+  --shadow-card: 0 8px 24px rgba(10, 22, 34, 0.06);
+  --logo-shadow: none;
+}
+
+/* UVR Amber Light */
+[data-theme="amber-light"] {
+  --bg-canvas: #ebe7e2;
+  --bg-section-alt: #f8f6f2;
+  --bg-elevated: #ffffff;
+  --bg-surface: #f1f1f1;
+  --bg-inset: #e0dbd3;
+  --bg-header: rgba(250, 247, 240, 0.82);
+  --border-subtle: #d5ccbb;
+  --border-default: #b6ab97;
+  --border-strong: #908675;
+  --border-active: #4c4538;
+  --text-primary: #1c1810;
+  --text-secondary: #4c4538;
+  --text-muted: #695f4f;
+  --accent: #8c5200;
+  --accent-bright: #744400;
+  --accent-label: #6f4e12;
+  --accent-btn-bg: #8c5200;
+  --accent-btn-bg-hover: #7a4700;
+  --accent-btn-border: #8c5200;
+  --accent-btn-border-hover: #744400;
+  --accent-btn-text: #ffffff;
+  --accent-soft: rgba(140, 82, 0, 0.1);
+  --accent-glow: rgba(116, 68, 0, 0.18);
+  --wave-secondary: #b6621e;
+  --stage-bg: #faf7f0;
+  --stage-rgb: 250, 247, 240;
+  --logo-ink: #573b0c;
+  --logo-sub: #8c5200;
+  --six-a: #663e07;
+  --six-b: #66430a;
+  --six-c: #634e0c;
+  --six-d: #5e5e0e;
+  --toggle-ink: #4a3a1a;
+  --console-bg: #e0dbd3;
+  --console-text: #4a4234;
+  --success: #2b7549;
+  --seg-bg: #8c5200;
+  --seg-border: #8c5200;
+  --seg-text: #ffffff;
+  --field-bg: #e0dbd3;
+  --field-border: #b6ab97;
+  --hero-logo: url("./media/logo_amber-light.png");
+  --shadow-window: 0 24px 64px rgba(10, 22, 34, 0.14), 0 0 0 1px rgba(14, 24, 34, 0.08);
+  --shadow-card: 0 8px 24px rgba(10, 22, 34, 0.06);
+  --logo-shadow: none;
+}
+
+/* UVR Cobalt Light */
+[data-theme="cobalt-light"] {
+  --bg-canvas: #e6e9ed;
+  --bg-section-alt: #f5f6f9;
+  --bg-elevated: #ffffff;
+  --bg-surface: #f1f1f2;
+  --bg-inset: #dadee4;
+  --bg-header: rgba(244, 247, 252, 0.82);
+  --border-subtle: #ccd2db;
+  --border-default: #a7b0bd;
+  --border-strong: #828a97;
+  --border-active: #3d4a5c;
+  --text-primary: #111926;
+  --text-secondary: #3d4a5c;
+  --text-muted: #5c6879;
+  --accent: #1c5abf;
+  --accent-bright: #184ea6;
+  --accent-label: #34558a;
+  --accent-btn-bg: #1c5abf;
+  --accent-btn-bg-hover: #1a52ad;
+  --accent-btn-border: #1c5abf;
+  --accent-btn-border-hover: #184ea6;
+  --accent-btn-text: #ffffff;
+  --accent-soft: rgba(28, 90, 191, 0.1);
+  --accent-glow: rgba(24, 78, 166, 0.18);
+  --wave-secondary: #2f7df6;
+  --stage-bg: #f4f7fc;
+  --stage-rgb: 244, 247, 252;
+  --logo-ink: #1a3a70;
+  --logo-sub: #1c5abf;
+  --six-a: #072c66;
+  --six-b: #0a2a66;
+  --six-c: #0c1e63;
+  --six-d: #110f61;
+  --toggle-ink: #1c335a;
+  --console-bg: #dadee4;
+  --console-text: #374459;
+  --success: #2c744b;
+  --seg-bg: #1c5abf;
+  --seg-border: #1c5abf;
+  --seg-text: #ffffff;
+  --field-bg: #dadee4;
+  --field-border: #a7b0bd;
+  --hero-logo: url("./media/logo_cobalt-light.png");
+  --shadow-window: 0 24px 64px rgba(10, 22, 34, 0.14), 0 0 0 1px rgba(14, 24, 34, 0.08);
+  --shadow-card: 0 8px 24px rgba(10, 22, 34, 0.06);
+  --logo-shadow: none;
+}
+
+/* UVR Emerald Light */
+[data-theme="emerald-light"] {
+  --bg-canvas: #e9eeeb;
+  --bg-section-alt: #f6f9f7;
+  --bg-elevated: #ffffff;
+  --bg-surface: #f1f1f1;
+  --bg-inset: #dce3df;
+  --bg-header: rgba(243, 249, 246, 0.82);
+  --border-subtle: #cbd6d0;
+  --border-default: #a6b5ad;
+  --border-strong: #818e87;
+  --border-active: #3d4d45;
+  --text-primary: #111a16;
+  --text-secondary: #3d4d45;
+  --text-muted: #5c6d64;
+  --accent: #0b6b4a;
+  --accent-bright: #095a3e;
+  --accent-label: #2a6350;
+  --accent-btn-bg: #0b6b4a;
+  --accent-btn-bg-hover: #095c40;
+  --accent-btn-border: #0b6b4a;
+  --accent-btn-border-hover: #095a3e;
+  --accent-btn-text: #ffffff;
+  --accent-soft: rgba(11, 107, 74, 0.1);
+  --accent-glow: rgba(9, 90, 62, 0.18);
+  --wave-secondary: #0e9a94;
+  --stage-bg: #f3f9f6;
+  --stage-rgb: 243, 249, 246;
+  --logo-ink: #124a36;
+  --logo-sub: #0b6b4a;
+  --six-a: #076645;
+  --six-b: #0a6649;
+  --six-c: #0c6353;
+  --six-d: #0e5b60;
+  --toggle-ink: #1b3d30;
+  --console-bg: #dce3df;
+  --console-text: #34493f;
+  --success: #2b7549;
+  --seg-bg: #0b6b4a;
+  --seg-border: #0b6b4a;
+  --seg-text: #ffffff;
+  --field-bg: #dce3df;
+  --field-border: #a6b5ad;
+  --hero-logo: url("./media/logo_emerald-light.png");
   --shadow-window: 0 24px 64px rgba(10, 22, 34, 0.14), 0 0 0 1px rgba(14, 24, 34, 0.08);
   --shadow-card: 0 8px 24px rgba(10, 22, 34, 0.06);
   --logo-shadow: none;
